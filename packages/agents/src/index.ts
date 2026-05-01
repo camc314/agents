@@ -1814,12 +1814,12 @@ export class Agent<
       active: number;
       completed: number;
     }>`
-      SELECT 
+      SELECT
         workflow_name,
         COUNT(*) as total,
         SUM(CASE WHEN status NOT IN ('complete', 'errored', 'terminated') THEN 1 ELSE 0 END) as active,
         SUM(CASE WHEN status IN ('complete', 'errored', 'terminated') THEN 1 ELSE 0 END) as completed
-      FROM cf_agents_workflows 
+      FROM cf_agents_workflows
       GROUP BY workflow_name
     `;
 
@@ -2192,7 +2192,7 @@ export class Agent<
    *
    * IMPORTANT: This hook must be synchronous.
    */
-  // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+  // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
   validateStateChange(nextState: State, source: Connection | "server") {
     // override this to validate state updates
   }
@@ -2205,7 +2205,7 @@ export class Agent<
    * @param state Updated state
    * @param source Source of the state update ("server" or a client connection)
    */
-  // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+  // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
   onStateChanged(state: State | undefined, source: Connection | "server") {
     // override this to handle state updates after persist + broadcast
   }
@@ -2221,7 +2221,7 @@ export class Agent<
    * @param state Updated state
    * @param source Source of the state update ("server" or a client connection)
    */
-  // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+  // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
   onStateUpdate(state: State | undefined, source: Connection | "server") {
     // override this to handle state updates (deprecated — use onStateChanged)
   }
@@ -4603,9 +4603,9 @@ export class Agent<
    * ```
    */
   async onBeforeSubAgent(
-    // oxlint-disable-next-line eslint(no-unused-vars) -- subclass override
+    // oxlint-disable-next-line no-unused-vars -- subclass override
     _request: Request,
-    // oxlint-disable-next-line eslint(no-unused-vars) -- subclass override
+    // oxlint-disable-next-line no-unused-vars -- subclass override
     _child: { className: string; name: string }
   ): Promise<Request | Response | void> {
     return undefined;

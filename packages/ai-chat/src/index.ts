@@ -39,7 +39,6 @@ import {
 } from "agents/chat";
 import { ResumableStream } from "agents/chat";
 import {
-  createToolsFromClientSchemas,
   ContinuationState,
   AbortRegistry,
   type ContinuationConnection,
@@ -2054,9 +2053,9 @@ export class AIChatAgent<
    * @returns Response to send to the client or undefined
    */
   async onChatMessage(
-    // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+    // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
     onFinish: StreamTextOnFinishCallback<ToolSet>,
-    // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+    // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
     options?: OnChatMessageOptions
   ): Promise<Response | undefined> {
     throw new Error(
@@ -2091,7 +2090,7 @@ export class AIChatAgent<
    * ```
    */
   protected onChatResponse(
-    // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+    // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
     _result: ChatResponseResult
   ): void | Promise<void> {}
 
@@ -2127,7 +2126,7 @@ export class AIChatAgent<
    * ```
    */
   protected sanitizeMessageForPersistence(
-    // oxlint-disable-next-line eslint(no-unused-vars) -- params used by subclass overrides
+    // oxlint-disable-next-line no-unused-vars -- params used by subclass overrides
     message: UIMessage
   ): UIMessage {
     return message;
@@ -3171,8 +3170,8 @@ export class AIChatAgent<
     // Delete the oldest messages (by created_at)
     // Also remove them from the persistence cache
     const toDelete = this.sql<{ id: string }>`
-      select id from cf_ai_chat_agent_messages 
-      order by created_at asc 
+      select id from cf_ai_chat_agent_messages
+      order by created_at asc
       limit ${excess}
     `;
 
@@ -3432,7 +3431,7 @@ export class AIChatAgent<
         const json = JSON.stringify(safe);
 
         this.sql`
-          update cf_ai_chat_agent_messages 
+          update cf_ai_chat_agent_messages
           set message = ${json}
           where id = ${message.id}
         `;

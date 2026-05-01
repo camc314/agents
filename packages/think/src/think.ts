@@ -88,10 +88,8 @@ import type {
   StreamTextOnChunkCallback,
   StreamTextOnStepFinishCallback,
   StreamTextOnToolCallFinishCallback,
-  TextStreamPart,
   ToolSet,
   TypedToolCall,
-  TypedToolResult,
   UIMessage
 } from "ai";
 import {
@@ -119,7 +117,6 @@ import {
 const agentToolChunkEncoder = new TextEncoder();
 import type {
   Connection,
-  FiberContext,
   FiberRecoveryContext,
   WSMessage
 } from "agents";
